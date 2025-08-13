@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hand Gesture Detection</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+  <!-- LEFT: Camera -->
+  <div class="camera-box">
+    <video id="video" autoplay muted playsinline></video>
+    <canvas id="canvas" style="display:none;"></canvas>
+  </div>
+
+  <!-- RIGHT: Prediction and Controls -->
+  <div class="info-panel">
+    <h1>Hand Gesture Detection</h1>
+
+    <div class="prediction-box">
+      <div id="result-container">
+        <span id="gesture-icon">🖐️</span>
+        <span id="result">Waiting...</span>
+      </div>
+      <div id="confidence-container">
+        <div id="confidence-bar"></div>
+      </div>
+    </div>
+
+    <div id="tts-controls">
+      <h3>🔊 Text to Speech</h3>
+      <label>Voice:
+        <select id="voiceSelect"></select>
+      </label>
+      <label>Volume:
+        <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+      </label>
+      <label>Pitch:
+        <input type="range" id="pitch" min="0" max="2" step="0.1" value="1">
+      </label>
+      <label>Speed:
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+      </label>
+    </div>
+
+    <div id="stats"></div>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
